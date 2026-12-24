@@ -1,0 +1,29 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "${RABBITMQ_PORT}:5672" # AMQP protocol (for your application)
+      - "15672:15672" # Management Web UI
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  mailpit:
+    image: axllent/mailpit:latest
+    volumes:
+      - mailpit_data:/data
+    ports:
+      - "8025:8025" # Web UI
+      - "${SMTP_PORT}:1025" # SMTP server
+
+volumes:
+  pgdata:
+  redis_data:
+  rabbitmq_data:
+  mailpit_data:

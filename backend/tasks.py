@@ -2,11 +2,13 @@ from asyncio import to_thread
 
 from celery import Celery
 
+from config import settings
+
 EVENTS = {
     "SEND_EMAIL": "SEND_EMAIL",
 }
 
-app = Celery()
+app = Celery(broker=str(settings.celery_broker_url))
 
 
 # Producer
@@ -17,6 +19,6 @@ async def add_email_to_queue() -> None:
 
 # Consumer
 @app.task(name=EVENTS["SEND_EMAIL"])
-def check_monitor(monitor_id: str) -> None:
+def send_email() -> None:
     # TODO: send email
     return None
