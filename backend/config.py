@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pydantic import AmqpDsn
+from pydantic import AmqpDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     celery_broker_url: AmqpDsn
     smtp_host: str
     smtp_port: int
+    jwt_secret: SecretStr
 
 
 # Not Settings(): type checkers would ask for the values that come from .env
