@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=Path(__file__).with_name(".env"),
-        extra="ignore",  # RABBITMQ_* are only used by Docker Compose and to build the broker URL
+        extra="ignore",  # .env also has values for Docker Compose and uvicorn
     )
 
     celery_broker_url: AmqpDsn

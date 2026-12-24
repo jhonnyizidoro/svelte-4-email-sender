@@ -3,7 +3,7 @@ services:
     image: rabbitmq:4-management
     ports:
       - "${RABBITMQ_PORT}:5672" # AMQP protocol (for your application)
-      - "15672:15672" # Management Web UI
+      - "${RABBITMQ_UI_PORT}:15672" # Management Web UI
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
@@ -19,7 +19,7 @@ services:
     volumes:
       - mailpit_data:/data
     ports:
-      - "8025:8025" # Web UI
+      - "${MAILPIT_UI_PORT}:8025" # Web UI
       - "${SMTP_PORT}:1025" # SMTP server
 
 volumes:

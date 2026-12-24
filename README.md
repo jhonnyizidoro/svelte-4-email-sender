@@ -25,6 +25,8 @@ make dev
 
 This starts everything. Press Ctrl+C to stop the apps, then `make down` to stop the containers.
 
+Default addresses (change the ports in `backend/.env` and `frontend/.env`):
+
 - App: http://localhost:5173
 - API docs: http://localhost:8000/docs
 - Emails (Mailpit): http://localhost:8025

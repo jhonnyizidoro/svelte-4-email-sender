@@ -8,7 +8,7 @@ down:
 	docker compose --env-file backend/.env down
 
 api:
-	cd backend && uv run uvicorn main:app --reload
+	cd backend && uv run --env-file .env uvicorn main:app --reload
 
 worker:
 	cd backend && uv run watchfiles --filter python 'celery -A tasks worker --loglevel=info'
