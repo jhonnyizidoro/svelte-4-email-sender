@@ -1,0 +1,28 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "celery>=5.7.0",
+    "fastapi[standard]>=0.168.4",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+cache-dir = "../.cache/ruff"
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]  # style, errors, imports, bugbear, pyupgrade, security
+
+[tool.mypy]
+cache_dir = "../.cache/mypy"
+strict = true  # relax individual options if it gets in your way
