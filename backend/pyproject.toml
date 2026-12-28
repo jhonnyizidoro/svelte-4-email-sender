@@ -5,9 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.15"
 dependencies = [
+    "aiosmtplib>=5.1.5",
     "aiosqlite>=0.22.1",
     "celery>=5.7.0",
     "fastapi[standard]>=0.168.4",
+    "nh3>=0.3.8",
     "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.4",
     "pyjwt>=2.15.1",
