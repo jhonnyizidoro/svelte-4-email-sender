@@ -9,10 +9,10 @@ type Toast = {
 
 export const toasts = writable<Toast[]>([]);
 
-export const addToast = (toast: Omit<Toast, "id">) => {
+export const addToast = (toast: Omit<Toast, "id">, timeout = 5_000) => {
   const id = Math.random();
   toasts.update((all) => [...all, { id, ...toast }]);
-  setTimeout(() => removeToast(id), 10_000);
+  setTimeout(() => removeToast(id), timeout);
 };
 
 export const removeToast = (id: number) => {

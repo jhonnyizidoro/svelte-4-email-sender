@@ -1,6 +1,8 @@
 <script lang="ts">
   import { api } from "../api";
+  import { login } from "../store/session";
   import { addToast } from "../store/toast";
+  import { replace } from "svelte-spa-router";
 
   let email = "";
   let password = "";
@@ -12,7 +14,6 @@
     );
 
     if (error) {
-      console.log(JSON.stringify(error));
       addToast({
         type: "error",
         title: error.message,
@@ -23,7 +24,12 @@
       return;
     }
 
-    console.log(data.access_token);
+    email = "";
+    password = "";
+
+    addToast({ type: "success", title: "Login Successful" }, 2_000);
+    login(data.access_token);
+    replace("/home");
   };
 </script>
 
