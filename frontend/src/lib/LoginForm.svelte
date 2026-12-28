@@ -1,5 +1,6 @@
 <script lang="ts">
   import { api } from "../api";
+  import { addToast } from "../store/toast";
 
   let email = "";
   let password = "";
@@ -11,7 +12,14 @@
     );
 
     if (error) {
-      alert(JSON.stringify(error));
+      console.log(JSON.stringify(error));
+      addToast({
+        type: "error",
+        title: error.message,
+        message: error.fieldErrors
+          .map((e) => `<b>${e.field}</b>: ${e.message}`)
+          .join("<br>"),
+      });
       return;
     }
 
@@ -19,11 +27,14 @@
   };
 </script>
 
-<form on:submit|preventDefault={handleSubmit} class="mx-auto w-100">
-  <h1 class="text-center text-2xl">Login</h1>
-  <label for="email" class="mt-6 block">Email</label>
+<form
+  on:submit|preventDefault={handleSubmit}
+  class="w-full max-w-100 rounded-lg bg-white p-6 shadow-md"
+>
+  <h1 class="text-center text-2xl font-semibold">Login</h1>
+  <label for="email" class="mt-6 mb-1 block text-sm font-medium">Email</label>
   <input
-    class="w-full rounded-md border border-gray-500 p-2"
+    class="border-primary-400 w-full rounded-md border p-2"
     type="text"
     name="email"
     id="email"
@@ -33,9 +44,11 @@
     placeholder="email@domain.com"
   />
 
-  <label for="password" class="mt-3 block">Password</label>
+  <label for="password" class="mt-4 mb-1 block text-sm font-medium"
+    >Password</label
+  >
   <input
-    class="w-full rounded-md border border-gray-500 p-2"
+    class="border-primary-400 w-full rounded-md border p-2"
     type="password"
     name="password"
     id="password"
@@ -45,7 +58,7 @@
   />
 
   <button
-    class="mt-3 w-full rounded-md bg-gray-500 p-2 text-white"
+    class="bg-primary-600 hover:bg-primary-700 mt-6 w-full cursor-pointer rounded-md p-2 font-medium text-white"
     type="submit"
   >
     Login

@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  /* drop Tailwind's default colors: only the tokens below exist */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+
+  --color-primary-50: #f0f6fe;
+  --color-primary-100: #dceafd;
+  --color-primary-200: #c0d9fb;
+  --color-primary-300: #94c0f8;
+  --color-primary-400: #5794ee;
+  --color-primary-500: #3b7bea;
+  --color-primary-600: #265fde;
+  --color-primary-700: #1e4bcb;
+  --color-primary-800: #1f3fa5;
+  --color-primary-900: #1c2f66;
+
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warn: #d97706;
+}
