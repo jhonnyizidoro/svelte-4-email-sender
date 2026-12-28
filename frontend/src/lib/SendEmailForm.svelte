@@ -8,9 +8,9 @@
   import Editor from "cl-editor/src/Editor.svelte";
 
   // TODO: remove defaults
-  let to = "test2@test.com";
-  let body = "<h1>Hello world</h1>";
-  let subject = "Placeholder subject";
+  let to = "";
+  let body = "";
+  let subject = "";
   let editor: Editor;
 
   // Left out: align and colors (the backend sanitizer strips them), viewHtml (getHtml misses its edits)

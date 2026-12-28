@@ -1,9 +1,19 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
   import { emails, loadEmails, loadingEmails } from "../store/emails";
   import { textIntro } from "../utils/text";
 
   onMount(loadEmails);
+
+  $: hasPending = $emails.some((e) => e.status === "PENDING");
+
+  let interval: number | undefined;
+  $: {
+    clearInterval(interval);
+    if (hasPending) interval = setInterval(loadEmails, 5_000);
+  }
+
+  onDestroy(() => clearInterval(interval));
 </script>
 
 <div class="my-6 overflow-x-auto rounded-lg bg-white shadow-md">
