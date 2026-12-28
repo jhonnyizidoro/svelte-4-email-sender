@@ -1,22 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import type { Email } from "../types";
-  import { api } from "../api";
-  import { addToast } from "../store/toast";
-  import { withLoading } from "../api/withLoading";
-
-  let emails: Email[] = [];
-
-  const [loadEmails, loading] = withLoading(async () => {
-    const [error, data] = await api.get<Email[]>("email/get");
-
-    if (error) {
-      addToast({ type: "error", title: error.message });
-      return;
-    }
-
-    emails = data;
-  });
+  import { emails, loadEmails, loadingEmails } from "../store/emails";
+  import { textIntro } from "../utils/text";
 
   onMount(loadEmails);
 </script>
@@ -24,7 +9,7 @@
 <div class="my-6 overflow-x-auto rounded-lg bg-white shadow-md">
   <table
     class="w-full min-w-160 table-fixed text-left text-sm"
-    aria-busy={$loading}
+    aria-busy={$loadingEmails}
   >
     <thead class="bg-primary-100">
       <tr>
@@ -35,7 +20,7 @@
       </tr>
     </thead>
     <tbody class="divide-primary-100 divide-y">
-      {#if $loading}
+      {#if $loadingEmails && !$emails.length}
         <tr class="animate-pulse" aria-hidden="true">
           {#each [1, 2, 3, 4] as column (column)}
             <td class="px-4 py-3">
@@ -44,14 +29,16 @@
           {/each}
         </tr>
       {/if}
-      {#each emails as email (email.id)}
+      {#each $emails as email (email.id)}
         <tr class="hover:bg-primary-50">
           <td class="truncate px-4 py-3" title={email.to}>{email.to}</td>
           <td class="px-4 py-3">
             <div class="truncate font-medium" title={email.subject}>
               {email.subject}
             </div>
-            <div class="truncate opacity-70">{email.preview}</div>
+            <div class="truncate opacity-70">
+              {textIntro(email.preview, 100)}
+            </div>
           </td>
           <td class="px-4 py-3">
             <span

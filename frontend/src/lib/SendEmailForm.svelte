@@ -3,6 +3,8 @@
   import { addToast } from "../store/toast";
   import type { Email } from "../types";
   import { withLoading } from "../api/withLoading";
+  import { addEmail, loadEmails, removeEmail } from "../store/emails";
+  import { stripHTML } from "../utils/text";
 
   // TODO: remove defaults
   let to = "test2@test.com";
@@ -10,6 +12,16 @@
   let subject = "Placeholder subject";
 
   const [sendEmail, loading] = withLoading(async () => {
+    const optimisticId = String(Math.random());
+    addEmail({
+      id: optimisticId,
+      to,
+      subject,
+      preview: stripHTML(body),
+      status: "PENDING",
+      created_at: new Date().toISOString(),
+    });
+
     const [error, data] = await api.post<Email>("email/send", {
       to,
       body,
@@ -17,6 +29,7 @@
     });
 
     if (error) {
+      removeEmail(optimisticId);
       addToast({
         type: "error",
         title: error.message,
@@ -36,6 +49,9 @@
     to = "";
     subject = "";
     body = "";
+
+    // Trigger a refetch to replace optimistic data with live data
+    loadEmails();
   });
 </script>
 
