@@ -21,3 +21,11 @@
   --color-error: #dc2626;
   --color-warn: #d97706;
 }
+
+/* Tailwind resets headings, lists, links and icons: bring the browser styles back inside the editor */
+.cl-content * {
+  all: revert;
+}
+.cl-button svg {
+  display: inline;
+}

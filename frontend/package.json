@@ -31,6 +31,7 @@
     "vite": "~8.4.5"
   },
   "dependencies": {
+    "cl-editor": "^2.3.0",
     "svelte-spa-router": "^4.0.2"
   }
 }

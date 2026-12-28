@@ -5,13 +5,23 @@
   import { withLoading } from "../api/withLoading";
   import { addEmail, loadEmails, removeEmail } from "../store/emails";
   import { stripHTML } from "../utils/text";
+  import Editor from "cl-editor/src/Editor.svelte";
 
   // TODO: remove defaults
   let to = "test2@test.com";
   let body = "<h1>Hello world</h1>";
   let subject = "Placeholder subject";
+  let editor: Editor;
+
+  // Left out: align and colors (the backend sanitizer strips them), viewHtml (getHtml misses its edits)
+  const actions =
+    "undo redo b i u strike sup sub h1 h2 p blockquote ol ul hr a image removeFormat".split(
+      " ",
+    );
 
   const [sendEmail, loading] = withLoading(async () => {
+    body = editor.getHtml();
+
     const optimisticId = String(Math.random());
     addEmail({
       id: optimisticId,
@@ -48,14 +58,15 @@
 
     to = "";
     subject = "";
-    body = "";
+    editor.setHtml("");
 
     // Trigger a refetch to replace optimistic data with live data
     loadEmails();
   });
 </script>
 
-<form on:submit|preventDefault={sendEmail}>
+<!-- self: the editor's link and image popups are forms too, and their submit bubbles up here -->
+<form on:submit|preventDefault|self={sendEmail}>
   <label for="to" class="mt-6 mb-1 block text-sm font-medium">To</label>
   <input
     class="border-primary-400 w-full rounded-md border p-2"
@@ -79,15 +90,10 @@
     placeholder="Check our newsletter for this month"
   />
 
-  <label for="body" class="mt-6 mb-1 block text-sm font-medium">Body</label>
-  <textarea
-    class="border-primary-400 w-full rounded-md border p-2"
-    name="body"
-    id="body"
-    bind:value={body}
-    placeholder="Hello, check bellow our newsletter for this month..."
-    rows="6"
-  />
+  <fieldset class="mt-6">
+    <legend class="mb-1 text-sm font-medium">Body</legend>
+    <Editor bind:this={editor} html={body} {actions} />
+  </fieldset>
 
   <button
     class="bg-primary-600 hover:bg-primary-700 mt-6 ml-auto block cursor-pointer rounded-md px-7 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
