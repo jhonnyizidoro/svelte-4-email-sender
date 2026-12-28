@@ -1,11 +1,18 @@
 <script lang="ts">
+  import { querystring } from "svelte-spa-router";
   import { onDestroy, onMount } from "svelte";
   import { emails, loadEmails, loadingEmails } from "../store/emails";
   import { textIntro } from "../utils/text";
+  import type { Email, EmailStatus } from "../types";
 
   onMount(loadEmails);
 
   $: hasPending = $emails.some((e) => e.status === "PENDING");
+
+  $: params = new URLSearchParams($querystring);
+  $: statusFilter = (params.get("status") ?? "") as EmailStatus | "";
+  $: toFilter = params.get("to") ?? "";
+  $: subjectFilter = params.get("subject") ?? "";
 
   let interval: number | undefined;
   $: {
@@ -14,6 +21,25 @@
   }
 
   onDestroy(() => clearInterval(interval));
+
+  let filteredEmails: Email[];
+  $: {
+    filteredEmails = $emails;
+
+    if (statusFilter) {
+      filteredEmails = filteredEmails.filter((e) => e.status === statusFilter);
+    }
+
+    if (toFilter) {
+      filteredEmails = filteredEmails.filter((e) => e.to.includes(toFilter));
+    }
+
+    if (subjectFilter) {
+      filteredEmails = filteredEmails.filter((e) =>
+        e.subject.toLowerCase().includes(subjectFilter.toLowerCase()),
+      );
+    }
+  }
 </script>
 
 <div class="my-6 overflow-x-auto rounded-lg bg-white shadow-md">
@@ -39,7 +65,7 @@
           {/each}
         </tr>
       {/if}
-      {#each $emails as email (email.id)}
+      {#each filteredEmails as email (email.id)}
         <tr class="hover:bg-primary-50">
           <td class="truncate px-4 py-3" title={email.to}>{email.to}</td>
           <td class="px-4 py-3">
