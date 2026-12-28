@@ -3,11 +3,12 @@
   import { login } from "../store/session";
   import { addToast } from "../store/toast";
   import { replace } from "svelte-spa-router";
+  import { withLoading } from "../api/withLoading";
 
   let email = "";
   let password = "";
 
-  const handleSubmit = async () => {
+  const [handleSubmit, loading] = withLoading(async () => {
     const [error, data] = await api.post<{ access_token: string }>(
       "auth/login",
       { email, password },
@@ -30,7 +31,7 @@
     addToast({ type: "success", title: "Login Successful" }, 2_000);
     login(data.access_token);
     replace("/home");
-  };
+  });
 </script>
 
 <form
@@ -64,8 +65,9 @@
   />
 
   <button
-    class="bg-primary-600 hover:bg-primary-700 mt-6 w-full cursor-pointer rounded-md p-2 font-medium text-white"
+    class="bg-primary-600 hover:bg-primary-700 mt-6 w-full cursor-pointer rounded-md p-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
     type="submit"
+    disabled={$loading}
   >
     Login
   </button>

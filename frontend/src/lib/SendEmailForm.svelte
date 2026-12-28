@@ -2,13 +2,14 @@
   import { api } from "../api";
   import { addToast } from "../store/toast";
   import type { Email } from "../types";
+  import { withLoading } from "../api/withLoading";
 
   // TODO: remove defaults
   let to = "test2@test.com";
   let body = "<h1>Hello world</h1>";
   let subject = "Placeholder subject";
 
-  const sendEmail = async () => {
+  const [sendEmail, loading] = withLoading(async () => {
     const [error, data] = await api.post<Email>("email/send", {
       to,
       body,
@@ -35,7 +36,7 @@
     to = "";
     subject = "";
     body = "";
-  };
+  });
 </script>
 
 <form on:submit|preventDefault={sendEmail}>
@@ -73,8 +74,9 @@
   />
 
   <button
-    class="bg-primary-600 hover:bg-primary-700 mt-6 ml-auto block cursor-pointer rounded-md px-7 py-2 font-medium text-white"
+    class="bg-primary-600 hover:bg-primary-700 mt-6 ml-auto block cursor-pointer rounded-md px-7 py-2 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
     type="submit"
+    disabled={$loading}
   >
     Send
   </button>
