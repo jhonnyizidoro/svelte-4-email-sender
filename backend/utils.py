@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from html import unescape
 from typing import Annotated
 from uuid import UUID
 
@@ -12,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config import settings
 from db import get_session
-from schema import User
+from models import User
 
 _password_hash = PasswordHash.recommended()
 _oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -47,6 +48,16 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def sanitize_html(html: str) -> str:
     return nh3.clean(html)
+
+
+def html_to_text(html: str, max_length: int = 320) -> str:
+    # nh3 returns HTML, so "&" comes back as "&amp;"
+    text = unescape(nh3.clean(html, tags=set()))
+
+    if len(text) <= max_length:
+        return text
+
+    return f"{text[: max_length - 3]}..."
 
 
 async def get_current_user(
