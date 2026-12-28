@@ -1,4 +1,6 @@
+import { get } from "svelte/store";
 import { parseFastAPIError, type ParsedApiError } from "./parseError";
+import { session } from "../store/session";
 
 const API_ENDPOINT = import.meta.env.VITE_API_URL;
 
@@ -12,12 +14,20 @@ const sendRequest = async <T>({
   body?: object;
 }): Promise<[ParsedApiError, null] | [null, T]> => {
   try {
+    const accessToken = get(session).accessToken;
+
+    const headers: RequestInit["headers"] = {
+      "content-type": "application/json",
+    };
+
+    if (accessToken) {
+      headers.Authorization = `Bearer ${accessToken}`;
+    }
+
     const res = await fetch(`${API_ENDPOINT}/${route}`, {
       method,
       body: body ? JSON.stringify(body) : undefined,
-      headers: {
-        "content-type": "application/json",
-      },
+      headers,
     });
 
     if (!res.ok) {

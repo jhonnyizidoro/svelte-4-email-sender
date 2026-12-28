@@ -3,6 +3,7 @@
   import { routes } from "./routes";
   import Toast from "./lib/Toast.svelte";
   import { session } from "./store/session";
+  import TopMenu from "./lib/TopMenu.svelte";
 
   let requiresAuth = false;
 
@@ -19,6 +20,9 @@
   }
 </script>
 
+{#if requiresAuth}
+  <TopMenu />
+{/if}
 <Router
   {routes}
   on:conditionsFailed={whenLoggedOut}

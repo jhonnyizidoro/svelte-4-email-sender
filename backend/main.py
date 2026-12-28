@@ -79,12 +79,12 @@ async def register(
     return Response(status_code=status.HTTP_201_CREATED)
 
 
-@app.post("/email/send")
+@app.post("/email/send", response_model=EmailOut)
 async def send_email(
     payload: SendEmail,
     user: Annotated[User, Depends(get_current_user)],
     session: Annotated[AsyncSession, Depends(get_session)],
-) -> Response:
+) -> Email:
     message = EmailMessage()
     message["From"] = user.email
     message["To"] = payload.to
@@ -112,7 +112,7 @@ async def send_email(
         await session.commit()
         raise
 
-    return Response()
+    return email
 
 
 @app.get("/email/get", response_model=list[EmailOut])
